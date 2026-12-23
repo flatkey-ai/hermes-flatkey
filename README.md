@@ -1,0 +1,83 @@
+# Flatkey for Hermes Agent
+
+[Flatkey](https://flatkey.ai/?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes) is an AI
+infrastructure platform with one API key for AI models and tools. This plugin adds it to
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) as a model provider: DeepSeek, GLM,
+Kimi, Qwen, MiniMax and the other chat models of your key, over the OpenAI-compatible endpoint
+`https://router.flatkey.ai/v1`. There is no subscription. You pay for the tokens you use.
+
+Written and maintained by Flatkey.
+
+## Install
+
+```bash
+hermes plugins install flatkey-ai/hermes-flatkey
+```
+
+## Set up
+
+1. Create a key: sign in at
+   [console.flatkey.ai](https://console.flatkey.ai/keys?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes),
+   open **API Keys** and choose **Create API Key**. Keys start with `sk-fk-`.
+2. Save it and start Hermes:
+
+   ```bash
+   hermes config set FLATKEY_API_KEY sk-fk-your-key
+   hermes --provider flatkey --model deepseek-v4-1-flash-1214
+   ```
+
+3. To keep it as the default, run `hermes model` and pick **Flatkey**. In a chat, change the model
+   with `/model glm-5.4`, or type `/model` and choose.
+
+## Models
+
+The picker shows the chat models your key can use, read live from `GET /v1/models`. For these the
+plugin also knows the context window, whether they read pictures, and their reasoning levels:
+
+| Model | Context | Pictures | Reasoning levels | Can stop thinking |
+|---|---:|---|---|---|
+| `deepseek-v4-1-flash-1214` (default for background tasks) | 1M | yes | low, medium, high, max | yes |
+| `deepseek-v4-1-flash-1017`, `deepseek-v4-1-flash` | 1M | yes | low, medium, high, max | yes |
+| `deepseek-v4-flash`, `deepseek-v4-pro` | 1M | no | low, medium, high, max | yes |
+| `deepseek-v4.1-1214-uncensored` | 1M | yes | low, medium, high, max | yes |
+| `glm-5.4`, `glm-5.3-flashx` | 1M | yes | low, high, max | no |
+| `glm-5.3` | 1M | no | low, high, max | no |
+| `glm-5.2` | 1M | no | high, max | yes |
+| `kimi-k3.1-pro`, `kimi-k3` | 1M | yes | low, high, max | no |
+| `qwen4-max` | 1M | yes | low, high, xhigh | yes |
+| `qwen3.8-max`, `qwen3.8-flash` | 1M | yes | low, medium, xhigh | yes |
+| `qwen3.7-flash` | 1M | yes | none | yes |
+| `MiniMax-M4`, `MiniMax-M3.1-Flash` | 1M | yes | low, medium, high, xhigh, max | no |
+
+`deepseek-v4.1-1214-uncensored` is a separate model with fewer refusals. Prices per model are on
+[flatkey.ai/models](https://flatkey.ai/models?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes).
+
+If you ask for a level a model does not have, the plugin sends the next weaker one. A model that
+always thinks gets its lowest level when you turn reasoning off.
+
+## What it does and where your data goes
+
+- Registers one model provider when Hermes starts. No tools, hooks, middleware, commands,
+  background work, file access or telemetry, and it does not update itself.
+- Hermes sends your conversation, tool definitions, tool results and attached pictures to
+  `https://router.flatkey.ai/v1`, signed with `FLATKEY_API_KEY`, and the calls use up your
+  prepaid balance.
+- The plugin makes one request of its own, `GET /v1/models`, through Hermes' own function for it.
+- Background tasks such as context compression use `deepseek-v4-1-flash-1214` unless you choose
+  another model for them.
+- `FLATKEY_BASE_URL` changes the endpoint, for example for a proxy of your own.
+
+What Flatkey stores is written in its [privacy policy](https://flatkey.ai/privacy).
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+Offline, with the Python standard library only. The model table was checked on the live endpoint on
+2026-12-23.
+
+## Help
+
+[docs.flatkey.ai](https://docs.flatkey.ai) or support@flatkey.ai
