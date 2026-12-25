@@ -1,9 +1,9 @@
 # Flatkey is installed
 
-Save your key (it starts with `sk-fk-`) and try it:
+Save your key (it starts with `sk-`) and try it:
 
 ```bash
-hermes config set FLATKEY_API_KEY sk-fk-your-key
+hermes config set FLATKEY_API_KEY sk-your-key
 hermes --provider flatkey --model deepseek-v4-1-flash-1214
 ```
 

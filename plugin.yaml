@@ -1,6 +1,6 @@
 name: flatkey
 kind: model-provider
-version: "1.0.0"
+version: "1.0.1"
 description: Flatkey model provider (one key for DeepSeek, GLM, Kimi, Qwen, MiniMax and more, OpenAI-compatible)
 author: Flatkey
 license: MIT
@@ -11,6 +11,6 @@ provides_hooks: []
 provides_middleware: []
 requires_env:
   - name: FLATKEY_API_KEY
-    description: Flatkey API key (starts with sk-fk-)
+    description: Flatkey API key (starts with sk-)
     url: https://console.flatkey.ai/keys?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes
     secret: true

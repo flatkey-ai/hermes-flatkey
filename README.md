@@ -18,11 +18,11 @@ hermes plugins install flatkey-ai/hermes-flatkey
 
 1. Create a key: sign in at
    [console.flatkey.ai](https://console.flatkey.ai/keys?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes),
-   open **API Keys** and choose **Create API Key**. Keys start with `sk-fk-`.
+   open **API Keys** and choose **Create API Key**. Keys start with `sk-`.
 2. Save it and start Hermes:
 
    ```bash
-   hermes config set FLATKEY_API_KEY sk-fk-your-key
+   hermes config set FLATKEY_API_KEY sk-your-key
    hermes --provider flatkey --model deepseek-v4-1-flash-1214
    ```
 
