@@ -26,7 +26,7 @@ from providers import register_provider
 from providers.base import ProviderProfile
 
 BASE_URL = "https://router.flatkey.ai/v1"
-KEYS_URL = "https://console.flatkey.ai/keys?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes"
+KEYS_URL = "https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes"
 DEFAULT_MODEL = "deepseek-v4-1-flash-1214"
 
 # Hermes' levels, weakest first.

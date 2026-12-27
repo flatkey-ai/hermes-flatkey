@@ -16,8 +16,8 @@ hermes plugins install flatkey-ai/hermes-flatkey
 
 ## Set up
 
-1. Create a key: sign in at
-   [console.flatkey.ai](https://console.flatkey.ai/keys?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes),
+1. Create a key: sign up or sign in at
+   [console.flatkey.ai](https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes),
    open **API Keys** and choose **Create API Key**. Keys start with `sk-`.
 2. Save it and start Hermes:
 

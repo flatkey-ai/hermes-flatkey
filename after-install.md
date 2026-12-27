@@ -8,4 +8,4 @@ hermes --provider flatkey --model deepseek-v4-1-flash-1214
 ```
 
 To make it the default, run `hermes model` and pick **Flatkey**. Keys:
-<https://console.flatkey.ai/keys?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes>
+<https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes>
