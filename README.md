@@ -6,12 +6,20 @@ infrastructure platform with one API key for AI models and tools. This plugin ad
 Kimi, Qwen, MiniMax and the other chat models of your key, over the OpenAI-compatible endpoint
 `https://router.flatkey.ai/v1`. There is no subscription. You pay for the tokens you use.
 
-Written and maintained by Flatkey.
+Written and maintained by Flatkey, and listed in the official
+[Hermes marketplace](https://hermesagent.com/marketplace/flatkey).
+
+This repository holds a second package, for pictures and videos. Each of the two works alone:
+
+| Package | What it does | Install |
+|---|---|---|
+| `flatkey` (this page) | Runs Hermes on Flatkey's chat models | `hermes plugins install flatkey` |
+| [`flatkey-media`](media) | Makes pictures and short videos from a chat, with a sign-in in the browser | `hermes plugins install flatkey-ai/hermes-flatkey/media --enable` |
 
 ## Install
 
 ```bash
-hermes plugins install flatkey-ai/hermes-flatkey
+hermes plugins install flatkey
 ```
 
 ## Set up
