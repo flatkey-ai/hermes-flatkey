@@ -1,11 +1,12 @@
 # Flatkey pictures and videos for Hermes Agent
 
-Make pictures, change pictures and make short videos from a Hermes chat. The models: Seedance,
-Kling, Wan, HappyWan and MiniMax H3 for videos, Seedream and Gemini image models for pictures.
+Make pictures, change pictures and make short videos from a Hermes chat. The models: Nano Banana 3,
+GPT Image and Seedream for pictures, Seedance, Kling, Wan, HappyWan and MiniMax H3 for videos.
 
-One [Flatkey](https://flatkey.ai/?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermesmedia)
-account covers all of them. There is no subscription: you pay for each picture or clip from a
-prepaid balance, and a failed video is refunded.
+[Flatkey](https://flatkey.ai/?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermesmedia) is
+an AI infrastructure platform, and one account covers all of these models. There is no
+subscription: you pay for each picture or clip from a prepaid balance, and a failed video is
+refunded.
 
 ![A black water bottle on a wet stone, the camera moves slowly closer](https://raw.githubusercontent.com/flatkey-ai/flatkey-mcp/98697af12ec826255e4a0af9c4891d6a8701f111/docs/bottle.webp)
 

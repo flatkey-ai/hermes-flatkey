@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "flatkey-media",
-  "version": "1.0.0",
-  "description": "Make and change pictures and make short videos from Hermes with a Flatkey account: Seedance, Kling, Wan, HappyWan, MiniMax H3, Seedream and Gemini image models.",
+  "version": "1.0.1",
+  "description": "Make and change pictures (Nano Banana 3, GPT Image, Seedream) and make short videos (Seedance, Kling, Wan, HappyWan, MiniMax H3) from Hermes with a Flatkey account.",
   "author": {
     "name": "Flatkey",
     "url": "https://flatkey.ai"
@@ -10,7 +10,7 @@
   "homepage": "https://docs.flatkey.ai/guides/flatkey-mcp",
   "repository": "https://github.com/flatkey-ai/hermes-flatkey",
   "license": "MIT",
-  "keywords": ["ai image", "ai video", "seedance", "kling", "seedream", "mcp"],
+  "keywords": ["ai image", "ai video", "nano banana", "gpt image", "seedance", "kling", "seedream", "mcp"],
   "extensions": {
     "com.nousresearch.hermes": {
       "servers": {

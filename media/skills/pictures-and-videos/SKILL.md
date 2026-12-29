@@ -4,7 +4,7 @@ description: Make or change pictures and make short videos with the Flatkey tool
 license: MIT
 metadata:
   author: flatkey-ai
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Pictures and videos with Flatkey
@@ -33,13 +33,14 @@ Settle these points, and ask only for what you can't work out:
 
 ### Pictures: `generate_image`
 
-| Model | Use it for | `size` |
-| --- | --- | --- |
-| `seedream-5-0` | The first choice | `2048x2048`, `2560x1440`, `1440x2560` |
-| `seedream-5-0-pro` | A hard prompt | `1K`, or one of the sizes above |
-| `gemini-3.1-flash-image` | Changes to an existing picture | Leave it out and name the shape in the prompt |
+| Model | Use it for | `size` | Price |
+| --- | --- | --- | --- |
+| `gemini-nano-banana-3` | The first choice when the shape doesn't have to be exact, and changes to an existing picture | Leave it out and name the shape in the prompt | Per token. In December 2026 one picture without references cost us about $0.03 |
+| `gpt-image-2.6-flare` | An exact 1:1, 3:2 or 2:3 | `1024x1024`, `1536x1024`, `1024x1536` | Per token, not known before the run. A higher `quality` costs more |
+| `seedream-5-0` | An exact 1:1, 16:9 or 9:16 in high resolution, and a price that is known before the run | `2048x2048`, `2560x1440`, `1440x2560` | Per picture |
+| `seedream-5-0-pro` | A hard prompt | `1K`, or one of the three sizes above | Per picture |
 
-All three take up to 5 pictures in `reference_images` and make one picture per call.
+All of them take up to 5 pictures in `reference_images`. Make one picture per call. Only GPT Image takes `quality`: `low`, `medium` or `high`. Nano Banana 3 takes no `output_format`.
 
 ### Videos: `generate_video`
 
@@ -61,7 +62,7 @@ The tools don't name a price. Read it from the public list at https://flatkey.ai
 
 - `per_image`: multiply by the number of pictures. For `seedream-5-0-pro` the listed price is for `1K`, and the larger sizes cost double. Each reference after the first adds a fifteenth of the listed price.
 - `per_second`: take the row with your resolution. Its `reference_video` is `true` if you pass a clip and `false` if you don't. Multiply by the seconds and by the number of clips. The seconds of a reference clip are billed too.
-- `per_million_tokens`: the price depends on the run. Say that you can't name it in advance, or take a model with a price per picture.
+- `per_million_tokens`: the price depends on the run. If the table above has an amount, give it as an estimate. Otherwise say that you can't name the price in advance, or take a model with a price per picture.
 
 Tell the user the model, the number, the seconds, the resolution and the total, and wait for a yes. That yes covers this job only. After a poor result, ask again before another try. Where nobody can answer, for example in a scheduled run, make nothing unless the user set an amount beforehand.
 

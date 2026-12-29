@@ -14,7 +14,7 @@ This repository holds a second package, for pictures and videos. Each of the two
 | Package | What it does | Install |
 |---|---|---|
 | `flatkey` (this page) | Runs Hermes on Flatkey's chat models | `hermes plugins install flatkey` |
-| [`flatkey-media`](media) | Makes pictures and short videos from a chat, with a sign-in in the browser | `hermes plugins install flatkey-ai/hermes-flatkey/media --enable` |
+| [`flatkey-media`](media) | Makes pictures (Nano Banana 3, GPT Image, Seedream) and short videos (Seedance, Kling, Wan) from a chat, with a sign-in in the browser | `hermes plugins install flatkey-ai/hermes-flatkey/media --enable` |
 
 ## Install
 
