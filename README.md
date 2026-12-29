@@ -1,9 +1,9 @@
 # Flatkey for Hermes Agent
 
-[Flatkey](https://flatkey.ai/?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes) is an AI
-infrastructure platform with one API key for AI models and tools. This plugin adds it to
-[Hermes Agent](https://github.com/NousResearch/hermes-agent) as a model provider: DeepSeek, GLM,
-Kimi, Qwen, MiniMax and the other chat models of your key, over the OpenAI-compatible endpoint
+[Flatkey](https://flatkey.ai/?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes) is an AI infrastructure platform with one API key for AI models and tools: images (Nano Banana 3, GPT Image 2.6), video (Seedance 2.5, Kling 4.0, Wan 3.0) and text (Gemini, DeepSeek, Qwen, Kimi, GLM).
+
+This plugin adds Flatkey to [Hermes Agent](https://github.com/NousResearch/hermes-agent) as a model
+provider: it runs Hermes on the chat models of your key, over the OpenAI-compatible endpoint
 `https://router.flatkey.ai/v1`. There is no subscription. You pay for the tokens you use.
 
 Written and maintained by Flatkey, and listed in the official

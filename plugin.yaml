@@ -1,7 +1,7 @@
 name: flatkey
 kind: model-provider
 version: "1.0.2"
-description: Flatkey model provider (one key for DeepSeek, GLM, Kimi, Qwen, MiniMax and more, OpenAI-compatible)
+description: Flatkey, the AI infrastructure platform, as a model provider (Gemini, DeepSeek, Qwen, Kimi, GLM and more, OpenAI-compatible)
 author: Flatkey
 license: MIT
 homepage: https://flatkey.ai
