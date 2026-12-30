@@ -1,11 +1,13 @@
 # Flatkey is installed
 
-Save your key (it starts with `sk-`) and try it:
+Sign in and try it. The first command gives you a link to approve in the browser:
 
 ```bash
-hermes config set FLATKEY_API_KEY sk-your-key
+hermes auth add flatkey
 hermes --provider flatkey --model deepseek-v4-1-flash-1214
 ```
 
-To make it the default, run `hermes model` and pick **Flatkey**. Keys:
-<https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes>
+In Hermes Desktop, choose **Sign in with Flatkey** in the list of providers.
+
+Do you have a key already? `hermes config set FLATKEY_API_KEY sk-your-key` works too. To make Flatkey
+the default, run `hermes model` and pick **Flatkey**.

@@ -6,6 +6,7 @@ import importlib.util
 import sys
 import types
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -111,6 +112,49 @@ class FlatkeyPlugin(unittest.TestCase):
             self.assertEqual(explain(None, status_code=403, error_code=code, message=message)["reason"], "billing")
         self.assertIsNone(explain(None, status_code=403, error_code="", message="Forbidden"))
         self.assertIsNone(explain(None, status_code=401, error_code="", message="Invalid token"))
+
+    def test_version_matches_the_manifest(self):
+        self.assertIn(f'version: "{self.module.VERSION}"', (PLUGIN.parent / "plugin.yaml").read_text())
+
+    def test_sign_in_start(self):
+        answer = {
+            "device_code": "secret", "user_code": "ABCD-1234", "verification_uri": "https://console.flatkey.ai/cli/authorize",
+            "verification_uri_complete": "https://console.flatkey.ai/cli/authorize?user_code=ABCD-1234",
+            "expires_in": 600, "interval": 5,
+        }
+        with mock.patch.object(self.module, "_post", return_value=answer) as post:
+            login = self.profile.start_device_login()
+        self.assertEqual(set(post.call_args.args[1]), {"client_name", "client_version", "device_id"})
+        self.assertEqual(login["user_code"], "ABCD-1234")
+        self.assertTrue(login["verification_url"].endswith("user_code=ABCD-1234"))
+        self.assertEqual(login["state"], {"device_code": "secret"})
+
+    def test_sign_in_poll(self):
+        def poll(**answer):
+            with mock.patch.object(self.module, "_post", **answer):
+                return self.profile.poll_device_login({"device_code": "secret"})
+
+        def http(code):
+            return urllib.error.HTTPError("https://console.flatkey.ai", code, "", {}, None)
+
+        self.assertEqual(
+            poll(return_value={"status": "approved", "api_key": "sk-1"}), {"status": "approved", "credential": "sk-1"}
+        )
+        self.assertEqual(poll(return_value={"status": "approved"})["status"], "error")
+        for status in ("pending", "denied", "expired"):
+            self.assertEqual(poll(return_value={"status": status})["status"], status)
+        self.assertEqual(poll(side_effect=http(429))["status"], "pending")
+        self.assertEqual(poll(side_effect=http(502))["status"], "pending")
+        self.assertEqual(poll(side_effect=http(403))["status"], "error")
+        self.assertEqual(poll(side_effect=urllib.error.URLError("offline"))["status"], "pending")
+        self.assertEqual(poll(side_effect=self.module.SignInError("Invalid device code"))["message"], "Invalid device code")
+
+    def test_a_key_on_the_command_line_stays_with_hermes(self):
+        args = types.SimpleNamespace(api_key="sk-1", auth_type=None)
+        with mock.patch.object(self.module, "_post") as post:
+            self.assertFalse(self.profile.auth_handler("add", args))
+            self.assertFalse(self.profile.auth_handler("status", types.SimpleNamespace()))
+        post.assert_not_called()
 
 
 if __name__ == "__main__":

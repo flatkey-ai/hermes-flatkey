@@ -15,11 +15,18 @@ What it adds over a plain custom endpoint:
 * Context windows and picture input per model.
 * A model picker without the image and video models that the same key also opens.
 * A used-up balance, or a key at its own credit limit, is reported as that and not as a wrong key.
+* "Sign in with Flatkey" in Hermes Desktop and `hermes auth add flatkey`: you approve Hermes in the
+  browser, and Hermes stores an API key made for it. A pasted FLATKEY_API_KEY works as before.
 """
 
 from __future__ import annotations
 
+import json
 import re
+import time
+import urllib.error
+import urllib.request
+import uuid
 from typing import Any, NamedTuple
 
 from providers import register_provider
@@ -28,6 +35,12 @@ from providers.base import ProviderProfile
 BASE_URL = "https://router.flatkey.ai/v1"
 KEYS_URL = "https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes"
 DEFAULT_MODEL = "deepseek-v4-1-flash-1214"
+DOCS_URL = "https://docs.flatkey.ai/guides/hermes-agent"
+SIGN_IN_URL = "https://console.flatkey.ai/api/cli/device_authorizations"
+VERSION = "1.1.0"
+
+# Marks the stored key this sign-in made, so that a new sign-in replaces it and no other key.
+SIGN_IN_SOURCE = "manual:flatkey_sign_in"
 
 # Hermes' levels, weakest first.
 LADDER = ("minimal", "low", "medium", "high", "xhigh", "max", "ultra")
@@ -145,6 +158,104 @@ def explain_error(
     return None
 
 
+class SignInError(Exception):
+    """Flatkey answered, and the answer is no."""
+
+
+def _post(url: str, body: dict[str, Any]) -> dict[str, Any]:
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode(),
+        # Flatkey's firewall refuses urllib's own User-Agent.
+        headers={"Content-Type": "application/json", "User-Agent": f"hermes-flatkey/{VERSION}"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        answer = json.loads(response.read())
+    if not isinstance(answer, dict) or not answer.get("success") or not isinstance(answer.get("data"), dict):
+        reason = answer.get("message") if isinstance(answer, dict) else None
+        raise SignInError(str(reason or "Flatkey did not accept the sign-in request."))
+    return answer["data"]
+
+
+def start_sign_in() -> dict[str, Any]:
+    """Ask Flatkey for a code. The device id is random: nothing about the computer is sent."""
+    data = _post(SIGN_IN_URL, {"client_name": "Hermes Agent", "client_version": VERSION, "device_id": uuid.uuid4().hex})
+    return {
+        "user_code": data["user_code"],
+        "verification_url": data.get("verification_uri_complete") or data["verification_uri"],
+        "expires_in": int(data["expires_in"]),
+        "interval": int(data["interval"]),
+        "state": {"device_code": data["device_code"]},
+    }
+
+
+def poll_sign_in(state: dict[str, Any]) -> dict[str, Any]:
+    """Ask once whether the person has approved."""
+    try:
+        data = _post(f"{SIGN_IN_URL}/token", {"device_code": state["device_code"]})
+    except SignInError as error:
+        return {"status": "error", "message": str(error)}
+    except urllib.error.HTTPError as error:
+        if error.code == 429 or error.code >= 500:
+            return {"status": "pending", "interval": 15}
+        return {"status": "error", "message": f"Flatkey answered HTTP {error.code}."}
+    except (OSError, ValueError):  # offline for a moment, or half an answer
+        return {"status": "pending"}
+    status = data.get("status")
+    if status == "approved":
+        key = data.get("api_key")
+        if key:
+            return {"status": "approved", "credential": key}
+        return {"status": "error", "message": "This code was already used. Start the sign-in again."}
+    if status in {"pending", "denied", "expired"}:
+        return {"status": status}
+    return {"status": "error", "message": "Flatkey sent an answer this plugin does not know."}
+
+
+def save_sign_in(credential: str) -> None:
+    """Store the key in Hermes' own credential pool, in place of the one from an earlier sign-in."""
+    from agent.credential_pool import AUTH_TYPE_API_KEY, PooledCredential, load_pool
+
+    pool = load_pool("flatkey")
+    earlier = [entry.id for entry in pool.entries() if entry.source == SIGN_IN_SOURCE]
+    pool.add_entry(
+        PooledCredential(
+            provider="flatkey",
+            id=uuid.uuid4().hex[:6],
+            label="Flatkey sign-in",
+            auth_type=AUTH_TYPE_API_KEY,
+            priority=0,
+            source=SIGN_IN_SOURCE,
+            access_token=credential,
+            base_url=BASE_URL,
+        )
+    )
+    for index in reversed([i for i, entry in enumerate(pool.entries(), 1) if entry.id in earlier]):
+        pool.remove_index(index)
+
+
+def terminal_sign_in(action: str, args: Any) -> bool:
+    """`hermes auth add flatkey`. Every other action, and a key given on the command line, stays with Hermes."""
+    if action != "add" or getattr(args, "api_key", None) or getattr(args, "auth_type", None) in {"api-key", "api_key"}:
+        return False
+    login = start_sign_in()
+    print(f"Open {login['verification_url']}\nand approve the code {login['user_code']}.", flush=True)
+    state, interval = login["state"], login["interval"]
+    end = time.monotonic() + login["expires_in"]
+    while time.monotonic() < end:
+        time.sleep(interval)
+        result = poll_sign_in(state)
+        if result["status"] == "approved":
+            save_sign_in(result["credential"])
+            print("Signed in to Flatkey.")
+            return True
+        if result["status"] != "pending":
+            raise SignInError(result.get("message") or f"The sign-in was {result['status']}.")
+        interval = result.get("interval") or interval
+    raise SignInError("The code expired. Start the sign-in again.")
+
+
 register_provider(
     FlatkeyProfile(
         name="flatkey",
@@ -157,6 +268,11 @@ register_provider(
         classify_api_error=explain_error,
         fallback_models=tuple(MODELS),
         default_aux_model=DEFAULT_MODEL,
+        account_card={"name": "Flatkey", "sign_in_label": "Sign in with Flatkey", "docs_url": DOCS_URL},
+        start_device_login=start_sign_in,
+        poll_device_login=poll_sign_in,
+        save_device_login=save_sign_in,
+        auth_handler=terminal_sign_in,
         model_capabilities={
             model_id: {
                 "supports_reasoning": True,

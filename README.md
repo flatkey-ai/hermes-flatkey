@@ -24,18 +24,31 @@ hermes plugins install flatkey
 
 ## Set up
 
-1. Create a key: sign up or sign in at
-   [console.flatkey.ai](https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes),
-   open **API Keys** and choose **Create API Key**. Keys start with `sk-`.
-2. Save it and start Hermes:
+**With a sign-in.** In Hermes Desktop choose **Sign in with Flatkey** in the list of providers. In a
+terminal run `hermes auth add flatkey`. Your browser opens Flatkey: sign in or create an account and
+approve the code that Hermes shows. Flatkey then makes a key for Hermes (named "Flatkey CLI" in your
+account), and Hermes stores it.
 
-   ```bash
-   hermes config set FLATKEY_API_KEY sk-your-key
-   hermes --provider flatkey --model deepseek-v4-1-flash-1214
-   ```
+**With a key.** Sign up or sign in at
+[console.flatkey.ai](https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes),
+open **API Keys** and choose **Create API Key**. Keys start with `sk-`. Then:
 
-3. To keep it as the default, run `hermes model` and pick **Flatkey**. In a chat, change the model
-   with `/model glm-5.4`, or type `/model` and choose.
+```bash
+hermes config set FLATKEY_API_KEY sk-your-key
+```
+
+**Start.**
+
+```bash
+hermes --provider flatkey --model deepseek-v4-1-flash-1214
+```
+
+To keep it as the default, run `hermes model` and pick **Flatkey**. In a chat, change the model
+with `/model glm-5.4`, or type `/model` and choose.
+
+An account needs a balance. You can pay by card, by Pix in Brazil and by UPI in India.
+
+For pictures and videos from the same account, add [`flatkey-media`](media). It has its own sign-in.
 
 ## Models
 
@@ -68,9 +81,14 @@ always thinks gets its lowest level when you turn reasoning off.
 - Registers one model provider when Hermes starts. No tools, hooks, middleware, commands,
   background work, file access or telemetry, and it does not update itself.
 - Hermes sends your conversation, tool definitions, tool results and attached pictures to
-  `https://router.flatkey.ai/v1`, signed with `FLATKEY_API_KEY`, and the calls use up your
-  prepaid balance.
-- The plugin makes one request of its own, `GET /v1/models`, through Hermes' own function for it.
+  `https://router.flatkey.ai/v1`, signed with your key, and the calls use up your prepaid balance.
+- The plugin reads `GET /v1/models` through Hermes' own function for it.
+- Only when you start the sign-in, it asks `https://console.flatkey.ai/api/cli/device_authorizations`
+  for a code and then whether you have approved it. It sends the name "Hermes Agent", the plugin's
+  version and a random id, nothing about your computer.
+- The key from the sign-in is kept in Hermes' own credential store. A new sign-in replaces that key in
+  Hermes and leaves a key you pasted alone. Disconnecting removes it from Hermes; to end the key
+  itself, delete it under **API Keys** in your Flatkey account.
 - Background tasks such as context compression use `deepseek-v4-1-flash-1214` unless you choose
   another model for them.
 - `FLATKEY_BASE_URL` changes the endpoint, for example for a proxy of your own.
