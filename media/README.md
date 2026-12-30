@@ -52,7 +52,7 @@ files on your computer.
 - **Cost.** Every picture and clip is paid from your Flatkey balance, and a second try costs the
   same again. Prices per model are on
   [flatkey.ai/models](https://flatkey.ai/models?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermesmedia).
-  Looking at the balance, the models or the state of a clip is free.
+  Looking at the balance, the models or the state of a picture or clip is free.
 - **Approval.** The package asks Hermes to treat the server as untrusted, so Hermes asks you to
   approve its tool calls. If you choose Session or Always, Hermes stops asking for that tool.
 - **Limit.** When you sign in, Flatkey creates a key for Hermes and names it

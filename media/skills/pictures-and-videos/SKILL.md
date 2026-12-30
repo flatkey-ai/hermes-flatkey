@@ -4,7 +4,7 @@ description: Make or change pictures and make short videos with the Flatkey tool
 license: MIT
 metadata:
   author: flatkey-ai
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Pictures and videos with Flatkey
@@ -71,6 +71,8 @@ Tell the user the model, the number, the seconds, the resolution and the total, 
 Always name `model`. For a video also name `duration`, `resolution` and, where the model takes them, `ratio` and `generate_audio`. What you leave out is decided by a default, and the user pays for that default.
 
 A clip takes minutes. `generate_video` waits a short time and then answers `processing` with a `task_id`. Write the `task_id` down at once. Call `get_video` with it about every 30 seconds until the clip is `completed` or `failed`. Looking is free. Never order the same clip again while it is in work.
+
+A picture is usually ready in one call. If `generate_image` answers `processing` with a `task_id` too, call `get_image` with it about every 15 seconds until the picture is there. It is ordered and paid once, so don't order it again. If there is no `get_image`, `get_video` takes that `task_id` as well.
 
 If the connection breaks before an answer, the order may have arrived. Ask the user to look at https://console.flatkey.ai/usage-logs/task before another try.
 
