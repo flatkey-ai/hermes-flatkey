@@ -1,0 +1,17 @@
+name: flatkey-image-video
+kind: backend
+version: "1.0.0"
+description: Flatkey as an image and video choice in Hermes (GPT Image, Nano Banana, Seedream, Seedance, Kling, Wan, MiniMax H3)
+author: Flatkey
+license: MIT
+homepage: https://flatkey.ai
+requires_hermes: ">=1.1.0"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env:
+  - name: FLATKEY_API_KEY
+    description: Flatkey API key (starts with sk-). Not needed after "Sign in with Flatkey".
+    url: https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermesmedia
+    secret: true
+    optional: true

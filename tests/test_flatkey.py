@@ -56,7 +56,16 @@ class FlatkeyPlugin(unittest.TestCase):
         self.assertEqual(self.profile.base_url, "https://router.flatkey.ai/v1")
         self.assertEqual(self.profile.env_vars, ("FLATKEY_API_KEY", "FLATKEY_BASE_URL"))
         self.assertIn(self.profile.default_aux_model, self.profile.fallback_models)
-        self.assertEqual(set(self.profile.model_capabilities), set(self.profile.fallback_models))
+        self.assertEqual(set(self.profile.model_capabilities), set(self.module.MODELS))
+
+    def test_the_first_rows_are_different_makers(self):
+        shown = self.profile.fallback_models
+        self.assertEqual(shown[0], self.module.DEFAULT_MODEL)
+        self.assertEqual([m.split("-")[0] for m in shown[:5]], ["deepseek", "deepseek", "claude", "gpt", "gemini"])
+        self.assertIn("uncensored", shown[1])
+        self.assertEqual(len(shown), len(set(shown)))
+        self.assertLessEqual(set(self.module.MODELS), set(shown))
+        self.assertFalse([m for m in shown if self.module._MEDIA_ID.search(m)])
 
     def test_every_level_is_one_the_model_takes(self):
         for model_id, model in self.module.MODELS.items():

@@ -37,7 +37,7 @@ KEYS_URL = "https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=hermes&
 DEFAULT_MODEL = "deepseek-v4-1-flash-1214"
 DOCS_URL = "https://docs.flatkey.ai/guides/hermes-agent"
 SIGN_IN_URL = "https://console.flatkey.ai/api/cli/device_authorizations"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 # Marks the stored key this sign-in made, so that a new sign-in replaces it and no other key.
 SIGN_IN_SOURCE = "manual:flatkey_sign_in"
@@ -83,6 +83,28 @@ MODELS: dict[str, Model] = {
     "MiniMax-M4": Model(1_000_000, True, _MINIMAX, None),
     "MiniMax-M3.1-Flash": Model(1_000_000, True, _MINIMAX, None),
 }
+
+# What the picker shows before it has read the live list, and the order it keeps afterwards. Hermes
+# Desktop shows about four rows without scrolling, so the first rows are the best known models of
+# different makers. The rows without an entry in MODELS were on the live list on 2026-12-31.
+PICKER = (
+    "deepseek-v4-1-flash-1214",
+    "deepseek-v4.1-1214-uncensored",
+    "claude-opus-5-6",
+    "gpt-6.3-astra",
+    "gemini-4-argon",
+    "claude-sonnet-5-6",
+    "claude-fable-5-2",
+    "claude-haiku-5-5",
+    "gpt-6.2-sol",
+    "gemini-4-neon",
+    "grok-4.7",
+    "qwen4-max",
+    "glm-5.4",
+    "kimi-k3.1-pro",
+    "MiniMax-M4",
+)
+PICKER += tuple(model_id for model_id in MODELS if model_id not in PICKER)
 _BY_LOWER_ID = {model_id.lower(): model for model_id, model in MODELS.items()}
 
 # What a used-up balance or key limit is called in an error's "code".
@@ -261,12 +283,12 @@ register_provider(
         name="flatkey",
         aliases=("flatkey-ai",),
         display_name="Flatkey",
-        description="Flatkey (one key for DeepSeek, GLM, Kimi, Qwen, MiniMax and more)",
+        description="Flatkey (one key for Claude, GPT, Gemini, DeepSeek, Qwen, Kimi and more)",
         signup_url=KEYS_URL,
         env_vars=("FLATKEY_API_KEY", "FLATKEY_BASE_URL"),
         base_url=BASE_URL,
         classify_api_error=explain_error,
-        fallback_models=tuple(MODELS),
+        fallback_models=PICKER,
         default_aux_model=DEFAULT_MODEL,
         account_card={"name": "Flatkey", "sign_in_label": "Sign in with Flatkey", "docs_url": DOCS_URL},
         start_device_login=start_sign_in,

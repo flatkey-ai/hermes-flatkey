@@ -1,6 +1,6 @@
 # Flatkey for Hermes Agent
 
-[Flatkey](https://flatkey.ai/?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes) is an AI infrastructure platform with one API key for AI models and tools: images (Nano Banana 3, GPT Image 2.6), video (Seedance 2.5, Kling 4.0, Wan 3.0) and text (Gemini, DeepSeek, Qwen, Kimi, GLM).
+[Flatkey](https://flatkey.ai/?utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermes) is an AI infrastructure platform with one API key for AI models and tools: images (Nano Banana 3, GPT Image 2.6), video (Seedance 2.5, Kling 4.0, Wan 3.0) and text (Claude, GPT, Gemini, DeepSeek, Qwen, Kimi, GLM).
 
 This plugin adds Flatkey to [Hermes Agent](https://github.com/NousResearch/hermes-agent) as a model
 provider: it runs Hermes on the chat models of your key, over the OpenAI-compatible endpoint
@@ -9,12 +9,14 @@ provider: it runs Hermes on the chat models of your key, over the OpenAI-compati
 Written and maintained by Flatkey, and listed in the official
 [Hermes marketplace](https://hermesagent.com/marketplace/flatkey).
 
-This repository holds a second package, for pictures and videos. Each of the two works alone:
+Hermes keeps image and video models in settings of their own, apart from the chat models. So this
+repository holds more than one package, and each works alone:
 
 | Package | What it does | Install |
 |---|---|---|
 | `flatkey` (this page) | Runs Hermes on Flatkey's chat models | `hermes plugins install flatkey` |
-| [`flatkey-media`](media) | Makes pictures (Nano Banana 3, GPT Image, Seedream) and short videos (Seedance, Kling, Wan) from a chat, with a sign-in in the browser | `hermes plugins install flatkey-ai/hermes-flatkey/media --enable` |
+| [`flatkey-image-video`](image-video) | Adds Flatkey to Hermes' own **Image Generation** and **Video Generation** settings: GPT Image, Nano Banana, Seedream, Seedance, Kling, Wan, MiniMax H3. Uses the same key or sign-in | `hermes plugins install flatkey-ai/hermes-flatkey/image-video --enable` |
+| [`flatkey-media`](media) | Separate tools for the same media models, where the chat picks the model and names the price first. Has its own sign-in in the browser | `hermes plugins install flatkey-ai/hermes-flatkey/media --enable` |
 
 ## Install
 
@@ -48,12 +50,16 @@ with `/model glm-5.4`, or type `/model` and choose.
 
 An account needs a balance. You can pay by card, by Pix in Brazil and by UPI in India.
 
-For pictures and videos from the same account, add [`flatkey-media`](media). It has its own sign-in.
+For pictures and videos with the same key or sign-in, add [`flatkey-image-video`](image-video).
 
 ## Models
 
-The picker shows the chat models your key can use, read live from `GET /v1/models`. For these the
-plugin also knows the context window, whether they read pictures, and their reasoning levels:
+The picker starts with `deepseek-v4-1-flash-1214`, the uncensored DeepSeek, Claude, GPT and Gemini, and
+**Refresh models** adds every other chat model your key can use, read live from `GET /v1/models`. Scroll
+or search to see them all.
+
+For the models in this table the plugin also knows the context window, whether they read pictures, and
+their reasoning levels:
 
 | Model | Context | Pictures | Reasoning levels | Can stop thinking |
 |---|---:|---|---|---|
