@@ -81,7 +81,7 @@ class ImageVideo(unittest.TestCase):
     def test_what_a_model_cannot_do_is_refused(self):
         for model, changes in (
             ("kling-4.0", {"references": ["https://a"]}), ("kling-4.0", {"ratio": "9:16"}), ("kling-4.0", {"seconds": 31}),
-            ("seedance-2.0-mini", {"resolution": "4k"}), ("seedance-2.0", {"last": "https://a"}),
+            ("seedance-2.0-mini", {"resolution": "4k"}), ("kling-4.0-flash", {"resolution": "1080p"}), ("seedance-2.0", {"last": "https://a"}),
             ("seedance-2.0", {"first": "https://a", "references": ["https://b"]}),
             ("grok-imagine-video", {"first": "https://a", "last": "https://b"}),
         ):

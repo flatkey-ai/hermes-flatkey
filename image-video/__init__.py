@@ -24,7 +24,7 @@ from agent.secret_scope import get_secret
 
 logger = logging.getLogger(__name__)
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 BASE_URL = "https://router.flatkey.ai/v1"
 KEYS_URL = "https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermesmedia"
 TASKS_URL = "https://console.flatkey.ai/usage-logs/task"
@@ -85,7 +85,7 @@ VIDEO_MODELS: dict[str, Video] = {
     "MiniMax-H3": Video("MiniMax H3", "Clips in 2K", CONTENT, ("768P", "2K"), "768P", (4, 15), 9),
     "seedance-2.0": Video("Seedance 2.0", "Final clips up to 4K", CONTENT, (*_HD, "4k"), "720p", (4, 15), 9),
     "seedance-2.0-fast": Video("Seedance 2.0 Fast", "Quicker Seedance 2.0", CONTENT, _SD, "720p", (4, 15), 9),
-    "kling-4.0-flash": Video("Kling 4.0 Flash", "Kling 4.0 for less", KLING, ("720p", "1080p"), "720p", (3, 30), 0),
+    "kling-4.0-flash": Video("Kling 4.0 Flash", "Kling 4.0 for less", KLING, ("720p",), "720p", (3, 30), 0),
     "kling-4.5-preview": Video("Kling 4.5 Preview", "Early look at Kling 4.5", KLING, ("480p", "1080p"), "1080p", (3, 45), 0),
     "wan3.0-video-prime": Video("Wan 3.0 Prime", "Wan 3.0, higher tier", CONTENT, _HD, "720p", (2, 30), 10),
     "happywan": Video("HappyWan", "Clips of up to 45 seconds", CONTENT, _HD, "720p", (2, 45), 50),

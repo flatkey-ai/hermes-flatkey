@@ -1,6 +1,6 @@
 name: flatkey-image-video
 kind: backend
-version: "1.0.1"
+version: "1.0.2"
 description: Flatkey as an image and video choice in Hermes (GPT Image, Nano Banana, Seedream, Seedance, Kling, Wan, MiniMax H3)
 author: Flatkey
 license: MIT
