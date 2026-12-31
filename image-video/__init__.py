@@ -24,7 +24,7 @@ from agent.secret_scope import get_secret
 
 logger = logging.getLogger(__name__)
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 BASE_URL = "https://router.flatkey.ai/v1"
 KEYS_URL = "https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=hermes&utm_medium=plugin&utm_campaign=own_hermesmedia"
 TASKS_URL = "https://console.flatkey.ai/usage-logs/task"
@@ -335,7 +335,9 @@ class FlatkeyImages(images.ImageGenProvider):
         if not link and not data:
             return fail("The model returned no picture. It may have refused the request.", "empty_response")
         try:
-            saved = str(images.save_b64_image(data, prefix="flatkey") if data else images.save_url_image(link, prefix="flatkey"))
+            # Gemini answers with JPEG, the others with PNG; the first characters tell which.
+            extension = {"/9j/": "jpg", "UklG": "webp"}.get((data or "")[:4], "png")
+            saved = str(images.save_b64_image(data, prefix="flatkey", extension=extension) if data else images.save_url_image(link, prefix="flatkey"))
         except Exception as error:
             if not link:
                 return fail(f"The picture was made but could not be saved: {error}", "io_error")

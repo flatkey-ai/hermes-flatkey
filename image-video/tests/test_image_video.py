@@ -59,6 +59,13 @@ class ImageVideo(unittest.TestCase):
         _, body = self.m.image_request("gemini-nano-banana-3", "x", "square", ["data:image/webp;base64,QQ=="])
         self.assertEqual(body["contents"][0]["parts"][1], {"inlineData": {"mimeType": "image/webp", "data": "QQ=="}})
 
+    def test_a_jpeg_is_saved_as_one(self):
+        self.m.images.save_b64_image = mock.Mock(return_value="/saved")
+        for data, extension in (("/9j/4AAQ", "jpg"), ("iVBORw0K", "png")):
+            with mock.patch.object(self.m, "call", return_value={"data": [{"b64_json": data}]}):
+                self.assertTrue(self.m.FlatkeyImages().generate("x", "square")["success"])
+            self.assertEqual(self.m.images.save_b64_image.call_args.kwargs["extension"], extension)
+
     def test_every_video_model_takes_the_defaults(self):
         for model, known in self.m.VIDEO_MODELS.items():
             self.assertIn(self.body(model)["resolution"], known.resolutions, model)
